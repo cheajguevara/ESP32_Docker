@@ -51,12 +51,15 @@ Run from `/mnt/f/ARM_EXP/ESP32_Docker`:
    docker run --rm -it -v "$(pwd):/project" -w /project/my_app esp32c3-qemu idf.py qemu monitor
    ```
 
-## Adding More C Files
+## Adding More C Files & Driver Dependencies
 
-If you add another source file (e.g. `main/helper.c`), add it to `SRCS` in `main/CMakeLists.txt`:
+If you add another source file (e.g. `main/helper.c`), add it to `SRCS` in `main/CMakeLists.txt`.
+
+Because `MINIMAL_BUILD ON` is enabled in `CMakeLists.txt`, if your code includes extra ESP-IDF driver headers (such as `driver/gptimer.h` or `driver/gpio.h`), add their component names to `PRIV_REQUIRES`:
 
 ```cmake
 idf_component_register(SRCS "my_app_main.c" "helper.c"
+                       PRIV_REQUIRES esp_driver_gptimer esp_driver_gpio
                        INCLUDE_DIRS "")
 ```
 
@@ -64,6 +67,7 @@ idf_component_register(SRCS "my_app_main.c" "helper.c"
 
 To create a new app (e.g. `new_app`) parallel to `hello_world` and `my_app`:
 
-1. Copy `my_app/` (excluding `build/` and `sdkconfig`) to `new_app/`.
+1. Copy `my_app/` (**excluding** `build/` and `sdkconfig`) to `new_app/`.
 2. Update `project(new_app)` in `new_app/CMakeLists.txt`.
-3. Run the first-time `idf.py set-target esp32c3 && idf.py build` command with `-w /project/new_app`.
+3. Update `SRCS` (and `PRIV_REQUIRES` if needed) in `new_app/main/CMakeLists.txt`.
+4. Run the first-time `idf.py set-target esp32c3 && idf.py build` command with `-w /project/new_app`.
