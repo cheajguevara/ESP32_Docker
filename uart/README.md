@@ -50,3 +50,8 @@ Run from `/mnt/f/ARM_EXP/ESP32_Docker`:
    ```bash
    docker run --rm -it -v "$(pwd):/project" -w /project/uart esp32c3-qemu idf.py qemu monitor
    ```
+
+## Monitor Shortcuts & VS Code Terminal Note
+
+- **`Ctrl+]`** quits `esp-idf-monitor` and stops QEMU (works directly in VS Code's integrated terminal).
+- **`Ctrl+T`** is a prefix key in `esp-idf-monitor` (e.g., `Ctrl+T` then `Ctrl+H` for help), so pressing `Ctrl+T` alone prints nothing. In **VS Code's integrated terminal**, `Ctrl+T` is intercepted by VS Code unless `"terminal.integrated.sendKeybindingsToShell": true` is enabled in VS Code settings.
