@@ -18,7 +18,7 @@ Open PowerShell in this directory (F:\ARM_EXP\ESP32_Docker):
   Build the project:
     docker run --rm -v "${PWD}:/project" -w /project/hello_world esp32c3-qemu idf.py build
 
-  Run in QEMU (interactive monitor; press Ctrl+] to exit):
+  Run in QEMU (hello_world restarts every 10s; press Ctrl+] to stop/exit):
     docker run --rm -it -v "${PWD}:/project" -w /project/hello_world esp32c3-qemu idf.py qemu monitor
 
   Open an interactive bash shell inside the container:
@@ -42,7 +42,7 @@ Open WSL and navigate to the project directory:
   Build the project:
     docker run --rm -v "$(pwd):/project" -w /project/hello_world esp32c3-qemu idf.py build
 
-  Run in QEMU (interactive monitor; press Ctrl+] to exit):
+  Run in QEMU (hello_world restarts every 10s; press Ctrl+] to stop/exit):
     docker run --rm -it -v "$(pwd):/project" -w /project/hello_world esp32c3-qemu idf.py qemu monitor
 
   Open an interactive bash shell inside the container:

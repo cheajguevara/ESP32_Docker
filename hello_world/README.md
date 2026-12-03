@@ -11,6 +11,8 @@ Starts a FreeRTOS task to print "Hello World".
 
 Follow detailed instructions provided specifically for this example.
 
+> **Note:** `hello_world` prints chip info and restarts every 10 seconds in a loop (`esp_restart()`). When running with `idf.py monitor` or `idf.py qemu monitor`, press **`Ctrl+]`** to stop and exit the monitor.
+
 Select the instructions depending on Espressif chip installed on your development board:
 
 - [ESP32 Getting Started Guide](https://docs.espressif.com/projects/esp-idf/en/stable/get-started/index.html)
